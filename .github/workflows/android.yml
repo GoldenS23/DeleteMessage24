@@ -3,6 +3,9 @@ name: Build DeleteMessage24 APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,12 +22,12 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-- name: Set up Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    cmdline-tools-version: 'latest'
+
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         run: |
